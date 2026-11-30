@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "156750195708",
+    "project_id": "purifierapp-f430a",
+    "storage_bucket": "purifierapp-f430a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:156750195708:android:ac41d927ac291049f76079",
+        "android_client_info": {
+          "package_name": "com.example.purifier_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmmRaPChVWBDDlpLzwZhTqIXJtVzRbHtM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

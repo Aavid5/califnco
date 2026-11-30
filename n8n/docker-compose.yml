@@ -1,0 +1,26 @@
+# Run:  docker compose up -d
+#   n8n  -> http://localhost:5678   (import instagram_daily_post.json)
+#   WAHA -> http://localhost:3000   (BONUS: WhatsApp Status, use a SECONDARY number)
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  waha:
+    image: devlikeapro/waha:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - waha_sessions:/app/.sessions
+
+volumes:
+  n8n_data:
+  waha_sessions:

@@ -1,0 +1,352 @@
+{
+  "name": "Califnco - Daily Instagram Product Post",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "id": "schedule-trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====== FILL THESE IN (only place you need to edit) ======\nreturn [{\n  json: {\n    FIREBASE_PROJECT_ID: \"YOUR_FIREBASE_PROJECT_ID\",\n    GEMINI_API_KEY: \"YOUR_GEMINI_API_KEY\",\n    GEMINI_MODEL: \"gemini-2.0-flash\",\n    HF_TOKEN: \"YOUR_HUGGINGFACE_TOKEN\",\n    HF_MODEL: \"black-forest-labs/FLUX.1-schnell\",\n    CLOUDINARY_CLOUD_NAME: \"YOUR_CLOUD_NAME\",\n    CLOUDINARY_UPLOAD_PRESET: \"YOUR_UNSIGNED_PRESET\",\n    IG_USER_ID: \"YOUR_INSTAGRAM_BUSINESS_ACCOUNT_ID\",\n    IG_ACCESS_TOKEN: \"YOUR_LONG_LIVED_PAGE_ACCESS_TOKEN\",\n    STORE_NAME: \"Califnco Water Store\"\n  }\n}];"
+      },
+      "name": "Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "id": "config"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://firestore.googleapis.com/v1/projects/{{ $json.FIREBASE_PROJECT_ID }}/databases/(default)/documents/products?pageSize=200"
+      },
+      "name": "Get Products",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "id": "get-products"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rotate through products: a different one every day.\nconst docs = $input.first().json.documents || [];\nif (!docs.length) throw new Error(\"No products found in Firestore. Run the seed script first.\");\nconst dayIndex = Math.floor(Date.now() / 86400000) % docs.length;\nconst f = docs[dayIndex].fields;\nconst val = (x) => x ? (x.stringValue ?? x.integerValue ?? x.doubleValue ?? \"\") : \"\";\nreturn [{\n  json: {\n    name: val(f.name),\n    category: val(f.category),\n    description: val(f.description),\n    price: Number(val(f.retailPrice)),\n  }\n}];"
+      },
+      "name": "Pick Product",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "id": "pick-product"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Config').first().json.GEMINI_MODEL }}:generateContent?key={{ $('Config').first().json.GEMINI_API_KEY }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Write an engaging Instagram caption (max 3 short lines, friendly Indian-English tone, 1-2 emojis) for this product sold by ' + $('Config').first().json.STORE_NAME + ': ' + $json.name + ' (' + $json.category + ', Rs ' + $json.price + '). ' + $json.description + ' End with a call to action to DM or visit the store. Then add a blank line and exactly 15 relevant hashtags. Return only the caption and hashtags, nothing else.' }] }] }) }}"
+      },
+      "name": "Gemini Caption",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "id": "gemini-caption"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst p = $('Pick Product').first().json;\nconst raw = $input.first().json?.candidates?.[0]?.content?.parts?.[0]?.text || \"\";\nconst caption = raw.trim() ||\n  `${p.name} - now available at ${cfg.STORE_NAME}! Clean, safe water for your family. DM to order.\\n\\n#waterpurifier #cleanwater #ro #healthyliving`;\nconst imagePrompt =\n  `Professional e-commerce studio photo of a ${p.name} (${p.category}), ` +\n  `centered, clean white background, soft studio lighting, sharp focus, realistic, no text, no watermark`;\nreturn [{ json: { caption: caption.slice(0, 2100), imagePrompt, productName: p.name } }];"
+      },
+      "name": "Build Caption and Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ],
+      "id": "build-caption"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://router.huggingface.co/hf-inference/models/{{ $('Config').first().json.HF_MODEL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Config').first().json.HF_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: $json.imagePrompt }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "name": "Generate Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "id": "generate-image"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.cloudinary.com/v1_1/{{ $('Config').first().json.CLOUDINARY_CLOUD_NAME }}/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "={{ $('Config').first().json.CLOUDINARY_UPLOAD_PRESET }}"
+            }
+          ]
+        }
+      },
+      "name": "Upload to Cloudinary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        300
+      ],
+      "id": "upload-to-cloudinary"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Config').first().json.IG_USER_ID }}/media",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "image_url",
+              "value": "={{ $json.secure_url }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Build Caption and Prompt').first().json.caption }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('Config').first().json.IG_ACCESS_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "name": "Create IG Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        300
+      ],
+      "id": "create-ig-container"
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "name": "Wait for Instagram",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        300
+      ],
+      "id": "wait-ig",
+      "webhookId": "wait-ig-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Config').first().json.IG_USER_ID }}/media_publish",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $('Create IG Container').first().json.id }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('Config').first().json.IG_ACCESS_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "name": "Publish to Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        300
+      ],
+      "id": "publish-to-instagram"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Get Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Products": {
+      "main": [
+        [
+          {
+            "node": "Pick Product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Product": {
+      "main": [
+        [
+          {
+            "node": "Gemini Caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Caption": {
+      "main": [
+        [
+          {
+            "node": "Build Caption and Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Caption and Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Upload to Cloudinary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Cloudinary": {
+      "main": [
+        [
+          {
+            "node": "Create IG Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create IG Container": {
+      "main": [
+        [
+          {
+            "node": "Wait for Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Instagram": {
+      "main": [
+        [
+          {
+            "node": "Publish to Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "pinData": {}
+}

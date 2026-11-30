@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env.local
+scripts/serviceAccountKey.json
+**/serviceAccountKey.json
+flutter_app/lib/firebase_options.dart
+*.log
+
+*serviceAccountKey*

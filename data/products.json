@@ -1,0 +1,552 @@
+[
+  {
+    "id": "aquapure-ro-uv-water-purifier-8l",
+    "name": "AquaPure RO+UV Water Purifier 8L",
+    "category": "Purifier",
+    "description": "8L RO+UV+TDS controller wall-mount purifier for borewell and tap water.",
+    "retailPrice": 14999,
+    "dealerPrice": 11700,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "aquapure-ro-uv-uf-water-purifier-10l",
+    "name": "AquaPure RO+UV+UF Water Purifier 10L",
+    "category": "Purifier",
+    "description": "10L multi-stage RO+UV+UF purifier with mineral retention.",
+    "retailPrice": 17499,
+    "dealerPrice": 13650,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "pureflow-under-sink-ro-purifier",
+    "name": "PureFlow Under-Sink RO Purifier",
+    "category": "Purifier",
+    "description": "Compact under-sink RO purifier with copper infusion.",
+    "retailPrice": 19999,
+    "dealerPrice": 15600,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "pureflow-uv-gravity-purifier-12l",
+    "name": "PureFlow UV Gravity Purifier 12L",
+    "category": "Purifier",
+    "description": "Non-electric UV gravity purifier for low-TDS water.",
+    "retailPrice": 5499,
+    "dealerPrice": 4290,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "crystalclear-alkaline-ro-purifier-9l",
+    "name": "CrystalClear Alkaline RO Purifier 9L",
+    "category": "Purifier",
+    "description": "RO with alkaline booster and 9-stage filtration.",
+    "retailPrice": 21999,
+    "dealerPrice": 17160,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "crystalclear-uf-purifier-7l",
+    "name": "CrystalClear UF Purifier 7L",
+    "category": "Purifier",
+    "description": "Non-electric UF purifier, ideal for municipal supply.",
+    "retailPrice": 3999,
+    "dealerPrice": 3120,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "hydromax-copper-ro-uv-purifier",
+    "name": "HydroMax Copper RO+UV Purifier",
+    "category": "Purifier",
+    "description": "Copper-enriched RO+UV purifier with smart display.",
+    "retailPrice": 18999,
+    "dealerPrice": 14820,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "hydromax-smart-wifi-ro-purifier",
+    "name": "HydroMax Smart WiFi RO Purifier",
+    "category": "Purifier",
+    "description": "App-connected RO purifier with filter-life alerts.",
+    "retailPrice": 27999,
+    "dealerPrice": 21840,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "bluedrop-compact-ro-purifier-6l",
+    "name": "BlueDrop Compact RO Purifier 6L",
+    "category": "Purifier",
+    "description": "Space-saving 6L RO purifier for small kitchens.",
+    "retailPrice": 11999,
+    "dealerPrice": 9360,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "bluedrop-commercial-ro-plant-25-lph",
+    "name": "BlueDrop Commercial RO Plant 25 LPH",
+    "category": "Purifier",
+    "description": "25 LPH commercial RO plant for shops and small offices.",
+    "retailPrice": 32999,
+    "dealerPrice": 25740,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "bluedrop-commercial-ro-plant-50-lph",
+    "name": "BlueDrop Commercial RO Plant 50 LPH",
+    "category": "Purifier",
+    "description": "50 LPH commercial RO plant with stainless steel frame.",
+    "retailPrice": 54999,
+    "dealerPrice": 42900,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "truepure-table-top-ro-purifier",
+    "name": "TruePure Table-Top RO Purifier",
+    "category": "Purifier",
+    "description": "Table-top RO purifier, no installation needed.",
+    "retailPrice": 13499,
+    "dealerPrice": 10530,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "chillstream-hot-cold-water-dispenser",
+    "name": "ChillStream Hot & Cold Water Dispenser",
+    "category": "Dispenser",
+    "description": "Top-loading hot and cold dispenser, stainless steel tank.",
+    "retailPrice": 9999,
+    "dealerPrice": 7800,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "chillstream-bottom-loading-dispenser",
+    "name": "ChillStream Bottom Loading Dispenser",
+    "category": "Dispenser",
+    "description": "Bottom-loading dispenser with child lock on hot tap.",
+    "retailPrice": 13999,
+    "dealerPrice": 10920,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "chillstream-floor-standing-dispenser-3-tap",
+    "name": "ChillStream Floor Standing Dispenser 3-Tap",
+    "category": "Dispenser",
+    "description": "Hot, cold and normal water floor-standing dispenser.",
+    "retailPrice": 15999,
+    "dealerPrice": 12480,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "frostline-table-top-dispenser",
+    "name": "FrostLine Table-Top Dispenser",
+    "category": "Dispenser",
+    "description": "Compact table-top hot and normal water dispenser.",
+    "retailPrice": 6499,
+    "dealerPrice": 5070,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "frostline-compressor-cooling-dispenser",
+    "name": "FrostLine Compressor Cooling Dispenser",
+    "category": "Dispenser",
+    "description": "Compressor-cooled dispenser for fast chilled water.",
+    "retailPrice": 11999,
+    "dealerPrice": 9360,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "sipeasy-pump-type-can-dispenser",
+    "name": "SipEasy Pump-Type Can Dispenser",
+    "category": "Dispenser",
+    "description": "Manual pump dispenser for 20L water cans.",
+    "retailPrice": 2499,
+    "dealerPrice": 1950,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "sipeasy-electric-can-pump-dispenser",
+    "name": "SipEasy Electric Can Pump Dispenser",
+    "category": "Dispenser",
+    "description": "USB rechargeable electric pump for water cans.",
+    "retailPrice": 899,
+    "dealerPrice": 700,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "aquaserve-commercial-water-cooler-40l",
+    "name": "AquaServe Commercial Water Cooler 40L",
+    "category": "Dispenser",
+    "description": "Stainless steel 40L commercial water cooler.",
+    "retailPrice": 42999,
+    "dealerPrice": 33540,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "aquaserve-water-cooler-80l",
+    "name": "AquaServe Water Cooler 80L",
+    "category": "Dispenser",
+    "description": "80L cooler for schools, offices and factories.",
+    "retailPrice": 64999,
+    "dealerPrice": 50700,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "purechill-mini-hot-cold-dispenser",
+    "name": "PureChill Mini Hot & Cold Dispenser",
+    "category": "Dispenser",
+    "description": "Mini dispenser for home and small office use.",
+    "retailPrice": 8499,
+    "dealerPrice": 6630,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "flowmaster-0-5-hp-monoblock-pump",
+    "name": "FlowMaster 0.5 HP Monoblock Pump",
+    "category": "Pump",
+    "description": "0.5 HP monoblock pump for domestic water supply.",
+    "retailPrice": 5999,
+    "dealerPrice": 4680,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "flowmaster-1-hp-monoblock-pump",
+    "name": "FlowMaster 1 HP Monoblock Pump",
+    "category": "Pump",
+    "description": "1 HP monoblock pump with thermal overload protector.",
+    "retailPrice": 7999,
+    "dealerPrice": 6240,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "flowmaster-1-5-hp-centrifugal-pump",
+    "name": "FlowMaster 1.5 HP Centrifugal Pump",
+    "category": "Pump",
+    "description": "1.5 HP centrifugal pump for high-rise supply.",
+    "retailPrice": 9999,
+    "dealerPrice": 7800,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "hydroboost-pressure-booster-pump",
+    "name": "HydroBoost Pressure Booster Pump",
+    "category": "Pump",
+    "description": "Automatic pressure booster for taps and showers.",
+    "retailPrice": 6999,
+    "dealerPrice": 5460,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "hydroboost-shower-booster-pump",
+    "name": "HydroBoost Shower Booster Pump",
+    "category": "Pump",
+    "description": "Compact booster pump for bathroom showers.",
+    "retailPrice": 4499,
+    "dealerPrice": 3510,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "aqualift-1-hp-submersible-pump",
+    "name": "AquaLift 1 HP Submersible Pump",
+    "category": "Pump",
+    "description": "1 HP submersible pump for borewells up to 100 ft.",
+    "retailPrice": 11499,
+    "dealerPrice": 8970,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "aqualift-2-hp-submersible-pump",
+    "name": "AquaLift 2 HP Submersible Pump",
+    "category": "Pump",
+    "description": "2 HP submersible borewell pump, copper winding.",
+    "retailPrice": 16999,
+    "dealerPrice": 13260,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "ro-booster-pump-24v-dc",
+    "name": "RO Booster Pump 24V DC",
+    "category": "Pump",
+    "description": "24V DC diaphragm booster pump for RO purifiers.",
+    "retailPrice": 1899,
+    "dealerPrice": 1480,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "ro-booster-pump-100-gpd",
+    "name": "RO Booster Pump 100 GPD",
+    "category": "Pump",
+    "description": "100 GPD high-pressure RO pump.",
+    "retailPrice": 2199,
+    "dealerPrice": 1720,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "jetflow-self-priming-jet-pump",
+    "name": "JetFlow Self-Priming Jet Pump",
+    "category": "Pump",
+    "description": "Self-priming jet pump for shallow wells.",
+    "retailPrice": 8999,
+    "dealerPrice": 7020,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "ro-membrane-75-gpd",
+    "name": "RO Membrane 75 GPD",
+    "category": "Filter",
+    "description": "75 GPD thin-film composite RO membrane.",
+    "retailPrice": 1199,
+    "dealerPrice": 940,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "ro-membrane-100-gpd",
+    "name": "RO Membrane 100 GPD",
+    "category": "Filter",
+    "description": "100 GPD high-rejection RO membrane.",
+    "retailPrice": 1499,
+    "dealerPrice": 1170,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "sediment-filter-cartridge-10-inch",
+    "name": "Sediment Filter Cartridge 10 inch",
+    "category": "Filter",
+    "description": "10 inch PP sediment cartridge, 5 micron.",
+    "retailPrice": 249,
+    "dealerPrice": 190,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "carbon-block-filter-cartridge-10-inch",
+    "name": "Carbon Block Filter Cartridge 10 inch",
+    "category": "Filter",
+    "description": "Activated carbon block cartridge for chlorine and odour removal.",
+    "retailPrice": 399,
+    "dealerPrice": 310,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "pre-filter-housing-with-cartridge",
+    "name": "Pre-Filter Housing with Cartridge",
+    "category": "Filter",
+    "description": "Transparent pre-filter housing with sediment cartridge.",
+    "retailPrice": 899,
+    "dealerPrice": 700,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "uv-lamp-11w-with-quartz-sleeve",
+    "name": "UV Lamp 11W with Quartz Sleeve",
+    "category": "Filter",
+    "description": "11W UV lamp and quartz sleeve set.",
+    "retailPrice": 699,
+    "dealerPrice": 550,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "inline-post-carbon-filter",
+    "name": "Inline Post-Carbon Filter",
+    "category": "Filter",
+    "description": "Inline post-carbon polishing filter for taste.",
+    "retailPrice": 199,
+    "dealerPrice": 160,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "mineral-cartridge-with-tds-balancer",
+    "name": "Mineral Cartridge with TDS Balancer",
+    "category": "Filter",
+    "description": "Adds essential minerals and balances TDS.",
+    "retailPrice": 449,
+    "dealerPrice": 350,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "alkaline-filter-cartridge",
+    "name": "Alkaline Filter Cartridge",
+    "category": "Filter",
+    "description": "Alkaline cartridge to raise pH of RO water.",
+    "retailPrice": 549,
+    "dealerPrice": 430,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "whole-house-filter-set-20-inch",
+    "name": "Whole House Filter Set 20 inch",
+    "category": "Filter",
+    "description": "Big-blue 20 inch whole-house filtration set.",
+    "retailPrice": 5499,
+    "dealerPrice": 4290,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "tap-mount-filter",
+    "name": "Tap Mount Filter",
+    "category": "Filter",
+    "description": "Easy tap-mounted filter for basic purification.",
+    "retailPrice": 599,
+    "dealerPrice": 470,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "smps-adaptor-24v-1-5a",
+    "name": "SMPS Adaptor 24V 1.5A",
+    "category": "Spare",
+    "description": "24V SMPS power adaptor for RO purifiers.",
+    "retailPrice": 449,
+    "dealerPrice": 350,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "solenoid-valve-24v",
+    "name": "Solenoid Valve 24V",
+    "category": "Spare",
+    "description": "24V solenoid inlet valve for RO systems.",
+    "retailPrice": 329,
+    "dealerPrice": 260,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "float-switch-level-sensor",
+    "name": "Float Switch / Level Sensor",
+    "category": "Spare",
+    "description": "Tank float switch for auto cut-off.",
+    "retailPrice": 199,
+    "dealerPrice": 160,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "flow-restrictor-300-ml",
+    "name": "Flow Restrictor 300 ml",
+    "category": "Spare",
+    "description": "300 ml flow restrictor for RO membranes.",
+    "retailPrice": 89,
+    "dealerPrice": 70,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "ro-storage-tank-12l",
+    "name": "RO Storage Tank 12L",
+    "category": "Spare",
+    "description": "12L pressurised RO storage tank.",
+    "retailPrice": 1299,
+    "dealerPrice": 1010,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "pressure-switch-high-low",
+    "name": "Pressure Switch High/Low",
+    "category": "Spare",
+    "description": "High and low pressure switch for RO systems.",
+    "retailPrice": 349,
+    "dealerPrice": 270,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "membrane-housing",
+    "name": "Membrane Housing",
+    "category": "Spare",
+    "description": "Standard RO membrane housing with end caps.",
+    "retailPrice": 449,
+    "dealerPrice": 350,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "quick-connect-fittings-kit",
+    "name": "Quick Connect Fittings Kit",
+    "category": "Spare",
+    "description": "Assorted quick-connect fittings and tubing kit.",
+    "retailPrice": 249,
+    "dealerPrice": 190,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "dispenser-cold-tap",
+    "name": "Dispenser Cold Tap",
+    "category": "Spare",
+    "description": "Replacement cold water tap for dispensers.",
+    "retailPrice": 149,
+    "dealerPrice": 120,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "dispenser-hot-tap",
+    "name": "Dispenser Hot Tap",
+    "category": "Spare",
+    "description": "Replacement hot water tap for dispensers.",
+    "retailPrice": 179,
+    "dealerPrice": 140,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "ro-tubing-1-4-inch-10m",
+    "name": "RO Tubing 1/4 inch 10m",
+    "category": "Spare",
+    "description": "Food-grade 1/4 inch tubing, 10 metre roll.",
+    "retailPrice": 199,
+    "dealerPrice": 160,
+    "stock": 50,
+    "imageUrl": ""
+  },
+  {
+    "id": "tds-meter-digital",
+    "name": "TDS Meter Digital",
+    "category": "Spare",
+    "description": "Pocket digital TDS meter for water testing.",
+    "retailPrice": 349,
+    "dealerPrice": 270,
+    "stock": 50,
+    "imageUrl": ""
+  }
+]
