@@ -6,8 +6,6 @@
         "rule": {
           "interval": [
             {
-              "field": "days",
-              "daysInterval": 1,
               "triggerAtHour": 10
             }
           ]
@@ -18,36 +16,36 @@
       "typeVersion": 1.2,
       "position": [
         0,
-        300
+        0
       ],
-      "id": "schedule-trigger"
+      "id": "235b17c5-123a-46d2-91ba-1a17e51ecef4"
     },
     {
       "parameters": {
-        "jsCode": "// ====== FILL THESE IN (only place you need to edit) ======\nreturn [{\n  json: {\n    FIREBASE_PROJECT_ID: \"YOUR_FIREBASE_PROJECT_ID\",\n    GEMINI_API_KEY: \"YOUR_GEMINI_API_KEY\",\n    GEMINI_MODEL: \"gemini-2.0-flash\",\n    HF_TOKEN: \"YOUR_HUGGINGFACE_TOKEN\",\n    HF_MODEL: \"black-forest-labs/FLUX.1-schnell\",\n    CLOUDINARY_CLOUD_NAME: \"YOUR_CLOUD_NAME\",\n    CLOUDINARY_UPLOAD_PRESET: \"YOUR_UNSIGNED_PRESET\",\n    IG_USER_ID: \"YOUR_INSTAGRAM_BUSINESS_ACCOUNT_ID\",\n    IG_ACCESS_TOKEN: \"YOUR_LONG_LIVED_PAGE_ACCESS_TOKEN\",\n    STORE_NAME: \"Califnco Water Store\"\n  }\n}];"
+        "jsCode": "// ====== FILL THESE IN (only place you need to edit) ======\nreturn [{\n  json: {\n    FIREBASE_PROJECT_ID: \"purifierapp-f430a\",\n    GEMINI_API_KEY: \"YOUR_GEMINI_API_KEY\",\n    GEMINI_MODEL: \"gemini-3.8-flash\",\n    HF_TOKEN: \"YOUR_HUGGINGFACE_TOKEN\",\n    HF_MODEL: \"black-forest-labs/FLUX.1-schnell\",\n    CLOUDINARY_CLOUD_NAME: \"d5xuaytp\",\n    CLOUDINARY_UPLOAD_PRESET: \"sfv1aaot\",\n    IG_USER_ID: \"YOUR_INSTAGRAM_BUSINESS_ACCOUNT_ID\",\n    IG_ACCESS_TOKEN: \"YOUR_LONG_LIVED_PAGE_ACCESS_TOKEN\",\n    STORE_NAME: \"Califnco Water Store\"\n  }\n}];"
       },
       "name": "Config",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        220,
-        300
+        224,
+        0
       ],
-      "id": "config"
+      "id": "4f9f46d4-3103-4706-8b78-75b0f1067b9f"
     },
     {
       "parameters": {
-        "method": "GET",
-        "url": "=https://firestore.googleapis.com/v1/projects/{{ $json.FIREBASE_PROJECT_ID }}/databases/(default)/documents/products?pageSize=200"
+        "url": "=https://firestore.googleapis.com/v1/projects/{{ $json.FIREBASE_PROJECT_ID }}/databases/(default)/documents/products?pageSize=200",
+        "options": {}
       },
       "name": "Get Products",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        300
+        448,
+        0
       ],
-      "id": "get-products"
+      "id": "c7cefd3d-5d23-4314-802f-c2889c498353"
     },
     {
       "parameters": {
@@ -57,10 +55,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        660,
-        300
+        656,
+        0
       ],
-      "id": "pick-product"
+      "id": "9c35f239-2bef-4b52-a22a-644aa0335d28"
     },
     {
       "parameters": {
@@ -68,16 +66,20 @@
         "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Config').first().json.GEMINI_MODEL }}:generateContent?key={{ $('Config').first().json.GEMINI_API_KEY }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Write an engaging Instagram caption (max 3 short lines, friendly Indian-English tone, 1-2 emojis) for this product sold by ' + $('Config').first().json.STORE_NAME + ': ' + $json.name + ' (' + $json.category + ', Rs ' + $json.price + '). ' + $json.description + ' End with a call to action to DM or visit the store. Then add a blank line and exactly 15 relevant hashtags. Return only the caption and hashtags, nothing else.' }] }] }) }}"
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Write an engaging Instagram caption (max 3 short lines, friendly Indian-English tone, 1-2 emojis) for this product sold by ' + $('Config').first().json.STORE_NAME + ': ' + $json.name + ' (' + $json.category + ', Rs ' + $json.price + '). ' + $json.description + ' End with a call to action to DM or visit the store. Then add a blank line and exactly 15 relevant hashtags. Return only the caption and hashtags, nothing else.' }] }] }) }}",
+        "options": {}
       },
       "name": "Gemini Caption",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         880,
-        300
+        0
       ],
-      "id": "gemini-caption"
+      "id": "8b185041-86d8-46fa-81e4-d0eb908944b9",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
     },
     {
       "parameters": {
@@ -87,32 +89,18 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1100,
-        300
+        1104,
+        0
       ],
-      "id": "build-caption"
+      "id": "9b5cfab4-4a27-4fce-823b-e99cdb4737d3"
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "=https://router.huggingface.co/hf-inference/models/{{ $('Config').first().json.HF_MODEL }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $('Config').first().json.HF_TOKEN }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ inputs: $json.imagePrompt }) }}",
+        "url": "=https://image.pollinations.ai/prompt/{{ encodeURIComponent($json.imagePrompt) }}?width=800&height=800&nologo=true",
         "options": {
           "response": {
             "response": {
-              "responseFormat": "file",
-              "outputPropertyName": "data"
+              "responseFormat": "file"
             }
           }
         }
@@ -121,10 +109,12 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1320,
-        300
+        1328,
+        0
       ],
-      "id": "generate-image"
+      "id": "070b38ce-b516-41fd-a313-76c510074bb8",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
@@ -144,16 +134,17 @@
               "value": "={{ $('Config').first().json.CLOUDINARY_UPLOAD_PRESET }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "name": "Upload to Cloudinary",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1540,
-        300
+        1536,
+        0
       ],
-      "id": "upload-to-cloudinary"
+      "id": "4606bca9-c23f-45c9-97e4-7eff6c3f6257"
     },
     {
       "parameters": {
@@ -176,31 +167,31 @@
               "value": "={{ $('Config').first().json.IG_ACCESS_TOKEN }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "name": "Create IG Container",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         1760,
-        300
+        0
       ],
-      "id": "create-ig-container"
+      "id": "0ba4051d-15c1-4365-a06e-1ada1e04f70b"
     },
     {
       "parameters": {
-        "amount": 10,
-        "unit": "seconds"
+        "amount": 10
       },
       "name": "Wait for Instagram",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1980,
-        300
+        1984,
+        0
       ],
-      "id": "wait-ig",
-      "webhookId": "wait-ig-webhook"
+      "id": "95e23806-915b-40da-bd4a-9a0c02d2133c",
+      "webhookId": "bfe8b04e-95fe-4aa0-842f-2ddbc8098cb4"
     },
     {
       "parameters": {
@@ -219,18 +210,20 @@
               "value": "={{ $('Config').first().json.IG_ACCESS_TOKEN }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "name": "Publish to Instagram",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2200,
-        300
+        2208,
+        0
       ],
-      "id": "publish-to-instagram"
+      "id": "086f6e9b-be88-4892-85ed-9e536fce3bad"
     }
   ],
+  "pinData": {},
   "connections": {
     "Schedule Trigger": {
       "main": [
@@ -346,7 +339,13 @@
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "timezone": "Asia/Kolkata"
+    "binaryMode": "separate"
   },
-  "pinData": {}
+  "versionId": "201da5a5-0cb2-452a-8165-13fe3ad23a0c",
+  "meta": {
+    "instanceId": "f37bbbb9b7ee1bbb1b0cd80b874dca81a196bc327e4dbaf14327ec27f0f9ff9a"
+  },
+  "nodeGroups": [],
+  "id": "pwfB1XVuRayqlrnl",
+  "tags": []
 }
